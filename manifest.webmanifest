@@ -1,0 +1,13 @@
+{
+  "name": "V’LŌRIÁ PARIS Beauty",
+  "short_name": "V’LŌRIÁ",
+  "description": "Discover V’LŌRIÁ PARIS beauty collections.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffaf8",
+  "theme_color": "#5d1019",
+  "icons": [
+    { "src": "./icons/vloria-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
