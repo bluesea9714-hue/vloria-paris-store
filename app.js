@@ -25,3 +25,12 @@ $("#menuToggle").addEventListener("click",()=>$("#mainNav").classList.toggle("op
 $("#checkoutButton").addEventListener("click",()=>toast(bag.length?"Checkout integration is not set up yet.":"Your bag is empty."));
 $("#newsletterForm").addEventListener("submit",e=>{e.preventDefault();$("#newsletterMessage").textContent="Thank you — newsletter signup will be enabled when email service is connected.";$("#emailInput").value=""});
 $("#year").textContent=new Date().getFullYear();renderProducts();renderBag();
+
+// Enable the installable mobile-web-app experience (HTTPS hosting required).
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch(error => {
+      console.warn("V’LŌRIÁ PARIS offline support could not be enabled:", error);
+    });
+  });
+}
