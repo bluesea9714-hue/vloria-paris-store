@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff9f7" />
+  <meta name="description" content="Discover V’LŌRIÁ PARIS — modern beauty, expressive colour and considered essentials." />
+  <title>V’LŌRIÁ PARIS — Beauty, reimagined</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="announcement">A NEW EXPRESSION OF BEAUTY <span>·</span> V’LŌRIÁ PARIS</div>
+  <header class="site-header">
+    <button class="icon-button menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <a class="wordmark" href="#" aria-label="V'LŌRIÁ PARIS home">V’LŌRIÁ <span>PARIS</span></a>
+    <nav class="main-nav" id="mainNav">
+      <a href="#shop" data-category="All">SHOP ALL</a>
+      <a href="#shop" data-category="Lips">LIPS</a>
+      <a href="#shop" data-category="Face">FACE</a>
+      <a href="#shop" data-category="Eyes">EYES</a>
+      <a href="#story">OUR WORLD</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="searchToggle" aria-label="Search">⌕</button>
+      <button class="icon-button bag-button" id="bagToggle" aria-label="Shopping bag">BAG <span id="bagCount">0</span></button>
+    </div>
+  </header>
+  <section class="search-panel" id="searchPanel" hidden>
+    <input id="searchInput" type="search" placeholder="Search products, shades and more…" aria-label="Search products" />
+    <button id="closeSearch" class="text-button">CLOSE</button>
+  </section>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">THE ART OF EVERYDAY BEAUTY</p>
+        <h1>Beauty is<br><em>your own</em> signature.</h1>
+        <p class="hero-description">Colour, confidence and care — made to move with you.</p>
+        <a class="primary-button" href="#shop">DISCOVER THE COLLECTION <span>↗</span></a>
+      </div>
+      <div class="hero-art" role="img" aria-label="Editorial beauty still life in warm red and ivory tones">
+        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        <div class="hero-product"><span>V’LŌRIÁ</span><b>PARIS</b></div>
+        <div class="hero-caption">COLOUR<br>WITH CHARACTER</div>
+      </div>
+      <div class="hero-index">01 / 03</div>
+    </section>
+    <section class="category-strip" aria-label="Shop by category">
+      <a href="#shop" data-category="Lips"><span class="category-number">01</span><b>LIPS</b><span>Explore ↗</span></a>
+      <a href="#shop" data-category="Face"><span class="category-number">02</span><b>FACE</b><span>Explore ↗</span></a>
+      <a href="#shop" data-category="Eyes"><span class="category-number">03</span><b>EYES</b><span>Explore ↗</span></a>
+      <a href="#shop" data-category="All"><span class="category-number">04</span><b>DISCOVER ALL</b><span>Explore ↗</span></a>
+    </section>
+    <section class="shop-section" id="shop">
+      <div class="section-heading"><div><p class="eyebrow">THE EDIT</p><h2>Beauty favourites</h2></div><p>Find the pieces that feel like you.</p></div>
+      <div class="shop-toolbar"><div class="filter-tabs" id="filterTabs"><button class="active" data-category="All">ALL</button><button data-category="Lips">LIPS</button><button data-category="Face">FACE</button><button data-category="Eyes">EYES</button></div><span id="resultCount">06 PRODUCTS</span></div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+    <section class="story-section" id="story">
+      <div class="story-image"><div class="story-stamp">V’<br> P</div></div>
+      <div class="story-copy"><p class="eyebrow">A POINT OF VIEW</p><h2>Not made to fit in.<br><em>Made to be you.</em></h2><p>V’LŌRIÁ PARIS celebrates personal expression through thoughtful beauty essentials and colour that speaks for itself.</p><a href="#shop" class="underlined-link">EXPLORE OUR BEAUTY WORLD ↗</a></div>
+    </section>
+    <section class="newsletter"><p class="eyebrow">THE V’LŌRIÁ LETTER</p><h2>A little beauty in your inbox.</h2><p>Be first to hear about new launches, shades and stories.</p><form id="newsletterForm"><input type="email" id="emailInput" placeholder="Your email address" required /><button type="submit">SIGN ME UP ↗</button></form><small id="newsletterMessage">By subscribing, you agree to receive brand updates.</small></section>
+  </main>
+  <footer class="site-footer"><a class="wordmark footer-wordmark" href="#">V’LŌRIÁ <span>PARIS</span></a><p>Beauty, in your own words.</p><div class="footer-links"><a href="#shop">SHOP</a><a href="#story">OUR STORY</a><a href="mailto:hello@vloriaparis.com">CONTACT</a></div><small>© <span id="year"></span> V’LŌRIÁ PARIS. ALL RIGHTS RESERVED.</small></footer>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="bag-drawer" id="bagDrawer" aria-label="Shopping bag" aria-hidden="true"><div class="drawer-head"><h2>Your bag <span id="drawerCount">(0)</span></h2><button id="bagClose" class="icon-button" aria-label="Close bag">×</button></div><div id="bagItems" class="bag-items"><p class="empty-bag">Your bag is waiting for something lovely.</p></div><div class="drawer-foot"><div class="subtotal"><span>Subtotal</span><strong id="subtotal">₹0</strong></div><p>Shipping and taxes calculated at checkout.</p><button class="primary-button checkout-button" id="checkoutButton">CONTINUE TO CHECKOUT ↗</button><small>Checkout is a preview in this starter store. No payment is collected.</small></div></aside>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
